@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BEATCRAFT ACADEMY — Théorie Musicale & FL Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #12121a;
+    --bg3: #1a1a26;
+    --accent: #ff6b2b;
+    --accent2: #7c3aed;
+    --accent3: #06d6a0;
+    --text: #e8e8f0;
+    --muted: #6b6b85;
+    --border: rgba(255,255,255,0.06);
+    --glow: rgba(255,107,43,0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 18px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-shadow: 0 0 30px var(--glow);
+  }
+  .logo span { color: var(--text); }
+
+  nav ul {
+    list-style: none;
+    display: flex; gap: 32px;
+  }
+  nav ul a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--accent); }
+
+  .nav-cta {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 10px 22px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .nav-cta:hover { background: #e85d22; transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 120px 40px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(124,58,237,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124,58,237,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridMove 20s linear infinite;
+  }
+  @keyframes gridMove {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(60px); }
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.4;
+    animation: pulse 8s ease-in-out infinite;
+  }
+  .orb1 { width: 600px; height: 600px; background: var(--accent2); top: -200px; right: -200px; }
+  .orb2 { width: 400px; height: 400px; background: var(--accent); bottom: -100px; left: -100px; animation-delay: -4s; }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.4; }
+    50% { transform: scale(1.1); opacity: 0.6; }
+  }
+
+  .hero-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent3);
+    border: 1px solid var(--accent3);
+    padding: 6px 16px;
+    margin-bottom: 32px;
+    display: inline-block;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 10vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: 4px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s ease 0.1s both;
+  }
+  h1 .line1 { display: block; color: var(--text); }
+  h1 .line2 { display: block; color: var(--accent); text-shadow: 0 0 60px var(--glow); }
+  h1 .line3 { display: block; color: var(--accent2); }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+
+  .hero-ctas {
+    display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp 0.8s ease 0.3s both;
+  }
+  .btn-primary {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 16px 36px;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 50%);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255,107,43,0.5); }
+
+  .btn-ghost {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 16px 36px;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-stats {
+    display: flex; gap: 60px; margin-top: 80px;
+    animation: fadeUp 0.8s ease 0.4s both;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* EQUALIZER ANIM */
+  .eq-bar-container {
+    display: flex; align-items: flex-end; gap: 3px;
+    height: 40px; margin: 0 auto 20px;
+  }
+  .eq-bar {
+    width: 4px;
+    background: var(--accent);
+    border-radius: 2px 2px 0 0;
+    animation: eq 1.2s ease-in-out infinite;
+  }
+  .eq-bar:nth-child(1) { animation-delay: 0s; }
+  .eq-bar:nth-child(2) { animation-delay: 0.1s; }
+  .eq-bar:nth-child(3) { animation-delay: 0.2s; }
+  .eq-bar:nth-child(4) { animation-delay: 0.3s; }
+  .eq-bar:nth-child(5) { animation-delay: 0.15s; }
+  .eq-bar:nth-child(6) { animation-delay: 0.05s; }
+  .eq-bar:nth-child(7) { animation-delay: 0.25s; }
+  @keyframes eq {
+    0%, 100% { height: 8px; }
+    50% { height: 36px; }
+  }
+
+  /* SECTIONS */
+  section { position: relative; }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  /* CURRICULUM */
+  .curriculum {
+    padding: 100px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .curriculum-header { margin-bottom: 60px; }
+
+  .modules-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+  }
+
+  .module-card {
+    background: var(--bg2);
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  .module-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent);
+    transform: scaleY(0);
+    transition: transform 0.3s;
+    transform-origin: bottom;
+  }
+  .module-card:hover { background: var(--bg3); }
+  .module-card:hover::before { transform: scaleY(1); }
+  .module-card.fl::before { background: var(--accent2); }
+  .module-card.advanced::before { background: var(--accent3); }
+
+  .module-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: var(--border);
+    position: absolute;
+    top: 10px; right: 20px;
+    line-height: 1;
+    transition: color 0.3s;
+  }
+  .module-card:hover .module-num { color: rgba(255,107,43,0.08); }
+
+  .module-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid;
+    display: inline-block;
+    margin-bottom: 16px;
+  }
+  .tag-theory { border-color: var(--accent); color: var(--accent); }
+  .tag-fl { border-color: var(--accent2); color: var(--accent2); }
+  .tag-advanced { border-color: var(--accent3); color: var(--accent3); }
+
+  .module-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+
+  .module-lessons {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .module-lessons li {
+    font-size: 0.85rem;
+    color: var(--muted);
+    padding-left: 16px;
+    position: relative;
+  }
+  .module-lessons li::before {
+    content: '▸';
+    position: absolute; left: 0;
+    color: var(--accent);
+    font-size: 0.7rem;
+  }
+
+  /* INTERACTIVE PIANO */
+  .piano-section {
+    padding: 100px 40px;
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .piano-wrapper {
+    max-width: 900px;
+    margin: 60px auto 0;
+    text-align: center;
+  }
+
+  .piano-info {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: var(--accent3);
+    margin-bottom: 30px;
+  }
+
+  .piano {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    height: 180px;
+    user-select: none;
+  }
+
+  .white-key {
+    width: 48px;
+    height: 180px;
+    background: linear-gradient(to bottom, #f0f0f0, #ffffff);
+    border: 1px solid #ccc;
+    border-radius: 0 0 6px 6px;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.1s;
+    flex-shrink: 0;
+  }
+  .white-key:hover, .white-key.active { background: linear-gradient(to bottom, #ffe8d6, #fff0e8); }
+  .white-key .key-label {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    color: #999;
+  }
+  .white-key.active .key-label { color: var(--accent); }
+
+  .black-key {
+    width: 30px;
+    height: 110px;
+    background: linear-gradient(to bottom, #222, #000);
+    border-radius: 0 0 4px 4px;
+    position: absolute;
+    top: 0;
+    cursor: pointer;
+    z-index: 2;
+    transition: background 0.1s;
+  }
+  .black-key:hover, .black-key.active { background: linear-gradient(to bottom, #3a1a00, #1a0800); }
+
+  .piano-keys-wrapper {
+    position: relative;
+    display: flex;
+  }
+
+  .chord-display {
+    margin-top: 24px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 3px;
+    color: var(--accent);
+    min-height: 50px;
+  }
+  .note-display {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 2px;
+    margin-top: 8px;
+  }
+
+  /* PRESETS CHORDS */
+  .chord-presets {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 30px;
+  }
+  .chord-btn {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .chord-btn:hover, .chord-btn.active {
+    border-color: var(--accent2);
+    color: var(--accent2);
+    background: rgba(124,58,237,0.1);
+  }
+
+  /* THEORY REFERENCE */
+  .theory-ref {
+    padding: 100px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .ref-tabs {
+    display: flex; gap: 2px; margin-bottom: 40px; flex-wrap: wrap;
+  }
+  .ref-tab {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: var(--bg2);
+    color: var(--muted);
+    border: none;
+    padding: 12px 24px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .ref-tab.active, .ref-tab:hover { background: var(--accent); color: #fff; }
+
+  .ref-content { display: none; }
+  .ref-content.active { display: block; }
+
+  .ref-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+    background: var(--border);
+  }
+
+  .ref-card {
+    background: var(--bg2);
+    padding: 28px;
+  }
+  .ref-card h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    color: var(--accent3);
+  }
+  .ref-card p, .ref-card li {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .ref-card ul { list-style: none; }
+  .ref-card ul li { padding: 4px 0; border-bottom: 1px solid var(--border); }
+  .ref-card ul li:last-child { border: none; }
+  .ref-card .formula {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    background: rgba(255,107,43,0.08);
+    padding: 6px 12px;
+    margin: 8px 0;
+    display: inline-block;
+  }
+
+  /* CIRCLE OF FIFTHS */
+  .circle-section {
+    padding: 100px 40px;
+    background: var(--bg2);
+    text-align: center;
+  }
+  .circle-container {
+    max-width: 600px;
+    margin: 60px auto 0;
+    position: relative;
+  }
+  svg.circle-fifths { width: 100%; height: auto; cursor: pointer; }
+
+  /* FL STUDIO TIPS */
+  .fl-tips {
+    padding: 100px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+    margin-top: 60px;
+  }
+
+  .tip-card {
+    background: var(--bg2);
+    padding: 36px;
+    transition: background 0.3s;
+  }
+  .tip-card:hover { background: var(--bg3); }
+  .tip-icon {
+    font-size: 2rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .tip-card h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    color: var(--accent2);
+  }
+  .tip-card p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .shortcut {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    background: rgba(124,58,237,0.15);
+    border: 1px solid rgba(124,58,237,0.3);
+    color: var(--accent2);
+    padding: 3px 8px;
+    border-radius: 2px;
+    display: inline-block;
+    margin: 2px;
+  }
+
+  /* PROGRESSION BUILDER */
+  .prog-section {
+    padding: 100px 40px;
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+  }
+  .prog-wrapper {
+    max-width: 900px;
+    margin: 60px auto 0;
+  }
+  .prog-controls {
+    display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 32px;
+  }
+  .prog-select {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    background: var(--bg3);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    letter-spacing: 1px;
+    cursor: pointer;
+  }
+  .prog-select:focus { outline: none; border-color: var(--accent2); }
+
+  .progression-display {
+    display: flex; gap: 2px; flex-wrap: wrap; margin: 32px 0;
+  }
+  .chord-block {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    padding: 24px 32px;
+    text-align: center;
+    flex: 1;
+    min-width: 120px;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .chord-block:hover { border-color: var(--accent2); }
+  .chord-block.playing { background: rgba(124,58,237,0.2); border-color: var(--accent2); }
+  .chord-roman {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .chord-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    color: var(--accent2);
+  }
+  .chord-notes {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  /* QUIZ */
+  .quiz-section {
+    padding: 100px 40px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .quiz-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 48px;
+    text-align: center;
+  }
+  .quiz-question {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    margin-bottom: 36px;
+    min-height: 80px;
+  }
+  .quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .quiz-opt {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    background: var(--bg3);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .quiz-opt:hover { border-color: var(--accent2); color: var(--accent2); }
+  .quiz-opt.correct { background: rgba(6,214,160,0.2); border-color: var(--accent3); color: var(--accent3); }
+  .quiz-opt.wrong { background: rgba(255,107,43,0.1); border-color: var(--accent); color: var(--accent); }
+  .quiz-score {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+    color: var(--accent3);
+  }
+  .quiz-feedback {
+    font-size: 0.85rem;
+    color: var(--muted);
+    min-height: 40px;
+    margin-bottom: 20px;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 60px 40px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  footer .logo { font-size: 1.2rem; }
+  footer p {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    color: var(--muted);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav ul { display: none; }
+    .modules-grid, .tips-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 30px; }
+    .quiz-options { grid-template-columns: 1fr; }
+    .prog-controls { flex-direction: column; }
+  }
+
+  /* WAVEFORM DECORATION */
+  .waveform {
+    display: flex; align-items: center; gap: 2px;
+    margin: 0 auto 20px;
+    width: fit-content;
+  }
+  .wave-bar {
+    width: 3px;
+    background: var(--accent2);
+    border-radius: 2px;
+    opacity: 0.6;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">BEAT<span>CRAFT</span></div>
+  <ul>
+    <li><a href="#curriculum">Curriculum</a></li>
+    <li><a href="#piano">Piano</a></li>
+    <li><a href="#theorie">Théorie</a></li>
+    <li><a href="#fl-studio">FL Studio</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('curriculum').scrollIntoView({behavior:'smooth'})">Commencer →</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+
+  <div class="eq-bar-container">
+    <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+    <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+    <div class="eq-bar"></div>
+  </div>
+
+  <div class="hero-badge">Formation Complète • Niveau Débutant → Pro</div>
+
+  <h1>
+    <span class="line1">MAÎTRISE</span>
+    <span class="line2">LA MUSIQUE</span>
+    <span class="line3">& FL STUDIO</span>
+  </h1>
+
+  <p class="hero-sub">
+    De la théorie musicale fondamentale à la production avancée. Tout ce dont tu as besoin pour créer, comprendre et produire de la musique professionnelle.
+  </p>
+
+  <div class="hero-ctas">
+    <button class="btn-primary" onclick="document.getElementById('curriculum').scrollIntoView({behavior:'smooth'})">Voir le programme complet</button>
+    <button class="btn-ghost" onclick="document.getElementById('piano').scrollIntoView({behavior:'smooth'})">Piano interactif ↓</button>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">12</div>
+      <div class="stat-label">Modules</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">80+</div>
+      <div class="stat-label">Leçons</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Gratuit</div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRICULUM -->
+<section class="curriculum" id="curriculum">
+  <div class="curriculum-header">
+    <div class="section-label">// Programme</div>
+    <div class="section-title">CURRICULUM COMPLET</div>
+    <p style="color:var(--muted); max-width:600px; font-size:0.95rem; line-height:1.8;">
+      Un parcours structuré de 0 à expert. Théorie musicale rigoureuse + production FL Studio. Chaque module s'appuie sur le précédent.
+    </p>
+  </div>
+
+  <div class="modules-grid">
+
+    <div class="module-card">
+      <span class="module-num">01</span>
+      <span class="module-tag tag-theory">Théorie</span>
+      <div class="module-title">Les Fondamentaux du Son</div>
+      <ul class="module-lessons">
+        <li>Hauteur, timbre, dynamique et durée</li>
+        <li>Fréquences et la perception auditive</li>
+        <li>Les 12 notes de la gamme chromatique</li>
+        <li>Lecture de la notation musicale (portée, clés)</li>
+        <li>Valeurs des notes et des silences</li>
+      </ul>
+    </div>
+
+    <div class="module-card fl">
+      <span class="module-num">02</span>
+      <span class="module-tag tag-fl">FL Studio</span>
+      <div class="module-title">Prise en Main FL Studio</div>
+      <ul class="module-lessons">
+        <li>Interface : Channel Rack, Piano Roll, Mixer, Playlist</li>
+        <li>Créer son premier projet</li>
+        <li>Chargement d'instruments VST & samples</li>
+        <li>Tempo, signature rythmique, transport</li>
+        <li>Organisation des patterns et pistes</li>
+      </ul>
+    </div>
+
+    <div class="module-card">
+      <span class="module-num">03</span>
+      <span class="module-tag tag-theory">Théorie</span>
+      <div class="module-title">Rythme & Métrique</div>
+      <ul class="module-lessons">
+        <li>Mesures, temps forts et temps faibles</li>
+        <li>Signatures rythmiques (4/4, 3/4, 6/8...)</li>
+        <li>Syncopes et contretemps</li>
+        <li>Polyrythmie et polymétrisme</li>
+        <li>Le groove : swing, shuffle, humanisation</li>
+      </ul>
+    </div>
+
+    <div class="module-card fl">
+      <span class="module-num">04</span>
+      <span class="module-tag tag-fl">FL Studio</span>
+      <div class="module-title">Beatmaking & Drums</div>
+      <ul class="module-lessons">
+        <li>Programmer une batterie dans le Channel Rack</li>
+        <li>Layering de kicks et snares</li>
+        <li>Quantisation et micro-timing</li>
+        <li>Automation du volume et de la vélocité</li>
+        <li>Patterns de batterie : trap, house, boom bap</li>
+      </ul>
+    </div>
+
+    <div class="module-card">
+      <span class="module-num">05</span>
+      <span class="module-tag tag-theory">Théorie</span>
+      <div class="module-title">Gammes & Intervalles</div>
+      <ul class="module-lessons">
+        <li>Tons et demi-tons : la base de tout</li>
+        <li>Gamme majeure : construction et formule</li>
+        <li>Gammes mineures (naturelle, harmonique, mélodique)</li>
+        <li>Modes : Dorien, Phrygien, Lydien, Mixolydien…</li>
+        <li>Pentatonique et gamme blues</li>
+      </ul>
+    </div>
+
+    <div class="module-card fl">
+      <span class="module-num">06</span>
+      <span class="module-tag tag-fl">FL Studio</span>
+      <div class="module-title">Piano Roll & Mélodies</div>
+      <ul class="module-lessons">
+        <li>Navigation avancée dans le Piano Roll</li>
+        <li>Dessiner et éditer des notes</li>
+        <li>Snap, quantisation, portamento</li>
+        <li>Créer des mélodies sur une gamme</li>
+        <li>Glide, vibrato, pitch bend dans FL</li>
+      </ul>
+    </div>
+
+    <div class="module-card">
+      <span class="module-num">07</span>
+      <span class="module-tag tag-theory">Théorie</span>
+      <div class="module-title">Accords & Harmonie</div>
+      <ul class="module-lessons">
+        <li>Construction des triades (majeur, mineur, dim, aug)</li>
+        <li>Accords de 7ème, 9ème, sus2, sus4</li>
+        <li>Renversements d'accords</li>
+        <li>Harmonisation d'une gamme (degrés I à VII)</li>
+        <li>Cadences : parfaite, plagale, rompue</li>
+      </ul>
+    </div>
+
+    <div class="module-card fl">
+      <span class="module-num">08</span>
+      <span class="module-tag tag-fl">FL Studio</span>
+      <div class="module-title">Sound Design & Synthèse</div>
+      <ul class="module-lessons">
+        <li>Synthèse soustractive (Serum, 3xOsc, Harmor)</li>
+        <li>Enveloppes ADSR en profondeur</li>
+        <li>Filtres : LP, HP, BP, résonance</li>
+        <li>LFOs et modulation</li>
+        <li>Créer des basses, leads et pads signature</li>
+      </ul>
+    </div>
+
+    <div class="module-card">
+      <span class="module-num">09</span>
+      <span class="module-tag tag-theory">Théorie</span>
+      <div class="module-title">Progressions & Tonalité</div>
+      <ul class="module-lessons">
+        <li>Le cercle des quintes expliqué</li>
+        <li>Progressions classiques : I-IV-V-I, ii-V-I</li>
+        <li>Substitutions d'accords et emprunts modaux</li>
+        <li>Tonicisation et modulation</li>
+        <li>Analyser des morceaux du commerce</li>
+      </ul>
+    </div>
+
+    <div class="module-card fl">
+      <span class="module-num">10</span>
+      <span class="module-tag tag-fl">FL Studio</span>
+      <div class="module-title">Mixage dans FL Studio</div>
+      <ul class="module-lessons">
+        <li>Le Mixer : routing, groupes, bus</li>
+        <li>EQ paramétrique (Parametric EQ 2)</li>
+        <li>Compression : attack, release, ratio, knee</li>
+        <li>Reverb, delay, chorus, saturation</li>
+        <li>Sidechain compression et ducking</li>
+      </ul>
+    </div>
+
+    <div class="module-card advanced">
+      <span class="module-num">11</span>
+      <span class="module-tag tag-advanced">Avancé</span>
+      <div class="module-title">Arrangement & Structure</div>
+      <ul class="module-lessons">
+        <li>Structures classiques : intro, verse, chorus, bridge</li>
+        <li>Tension et relâche : builds, drops, breakdowns</li>
+        <li>Variation mélodique et développement thématique</li>
+        <li>Transitions : impacts, risers, fill</li>
+        <li>Analyser les arrangements de vos artistes préférés</li>
+      </ul>
+    </div>
+
+    <div class="module-card advanced">
+      <span class="module-num">12</span>
+      <span class="module-tag tag-advanced">Avancé</span>
+      <div class="module-title">Mastering & Export</div>
+      <ul class="module-lessons">
+        <li>Loudness et standards streaming (LUFS)</li>
+        <li>Limiteur, glue compression sur master bus</li>
+        <li>Multiband compression et mid/side processing</li>
+        <li>Export optimal WAV/MP3 depuis FL Studio</li>
+        <li>Préparer ses fichiers pour les distributeurs</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- PIANO INTERACTIF -->
+<section class="piano-section" id="piano">
+  <div style="max-width:900px; margin:0 auto;">
+    <div class="section-label">// Outil Interactif</div>
+    <div class="section-title">PIANO INTERACTIF</div>
+    <p style="color:var(--muted); font-size:0.95rem; line-height:1.8; max-width:600px;">
+      Clique sur les touches pour jouer des notes. Utilise les accords préréglés pour visualiser les structures harmoniques directement sur le clavier.
+    </p>
+  </div>
+
+  <div class="piano-wrapper">
+    <div class="piano-info">▸ CLIQUER LES TOUCHES OU UTILISER UN ACCORD PRÉRÉGLÉ</div>
+
+    <div class="piano" id="pianoContainer">
+      <div class="piano-keys-wrapper" id="pianoKeys"></div>
+    </div>
+
+    <div class="chord-display" id="chordDisplay">—</div>
+    <div class="note-display" id="noteDisplay">Joue une note ou sélectionne un accord</div>
+
+    <div class="chord-presets">
+      <button class="chord-btn" onclick="playChord('C_maj')">Do Maj</button>
+      <button class="chord-btn" onclick="playChord('D_min')">Ré min</button>
+      <button class="chord-btn" onclick="playChord('E_min')">Mi min</button>
+      <button class="chord-btn" onclick="playChord('F_maj')">Fa Maj</button>
+      <button class="chord-btn" onclick="playChord('G_maj')">Sol Maj</button>
+      <button class="chord-btn" onclick="playChord('A_min')">La min</button>
+      <button class="chord-btn" onclick="playChord('Bm7b5')">Si ø7</button>
+      <button class="chord-btn" onclick="playChord('C_maj7')">Do Maj7</button>
+      <button class="chord-btn" onclick="playChord('Am7')">La m7</button>
+      <button class="chord-btn" onclick="playChord('G7')">Sol 7</button>
+    </div>
+  </div>
+</section>
+
+<!-- THEORIE REFERENCE -->
+<section class="theory-ref" id="theorie">
+  <div class="section-label">// Référence</div>
+  <div class="section-title">THÉORIE MUSICALE</div>
+  <p style="color:var(--muted); font-size:0.95rem; line-height:1.8; max-width:600px; margin-bottom:40px;">
+    Un guide de référence complet. Reviens autant que nécessaire pour consolider tes connaissances.
+  </p>
+
+  <div class="ref-tabs">
+    <button class="ref-tab active" onclick="showRef('intervalles')">Intervalles</button>
+    <button class="ref-tab" onclick="showRef('gammes')">Gammes</button>
+    <button class="ref-tab" onclick="showRef('accords')">Accords</button>
+    <button class="ref-tab" onclick="showRef('progressions')">Progressions</button>
+    <button class="ref-tab" onclick="showRef('modes')">Modes</button>
+  </div>
+
+  <div class="ref-content active" id="ref-intervalles">
+    <div class="ref-grid">
+      <div class="ref-card"><h4>Intervalles Mineurs</h4><ul>
+        <li>Seconde mineure — 1 demi-ton — (mi-fa)</li>
+        <li>Tierce mineure — 3 demi-tons — (mi-sol)</li>
+        <li>Sixte mineure — 8 demi-tons — (mi-do)</li>
+        <li>Septième mineure — 10 demi-tons</li>
+      </ul></div>
+      <div class="ref-card"><h4>Intervalles Majeurs</h4><ul>
+        <li>Seconde majeure — 2 demi-tons — (do-ré)</li>
+        <li>Tierce majeure — 4 demi-tons — (do-mi)</li>
+        <li>Sixte majeure — 9 demi-tons — (do-la)</li>
+        <li>Septième majeure — 11 demi-tons</li>
+      </ul></div>
+      <div class="ref-card"><h4>Intervalles Justes</h4><ul>
+        <li>Unisson — 0 demi-ton</li>
+        <li>Quarte juste — 5 demi-tons</li>
+        <li>Quinte juste — 7 demi-tons</li>
+        <li>Octave — 12 demi-tons</li>
+      </ul></div>
+      <div class="ref-card"><h4>Intervalles Augmentés/Dim</h4><ul>
+        <li>Triton (quarte aug.) — 6 demi-tons</li>
+        <li>Quinte diminuée — 6 demi-tons</li>
+        <li>Quinte augmentée — 8 demi-tons</li>
+        <li>Tierce dim. — 2 demi-tons</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="ref-content" id="ref-gammes">
+    <div class="ref-grid">
+      <div class="ref-card"><h4>Gamme Majeure</h4>
+        <div class="formula">T T S T T T S</div>
+        <p>Do-Ré-Mi-Fa-Sol-La-Si-Do. La plus fondamentale. Sentiment joyeux, stable.</p>
+      </div>
+      <div class="ref-card"><h4>Gamme Mineure Nat.</h4>
+        <div class="formula">T S T T S T T</div>
+        <p>Do-Ré-Mib-Fa-Sol-Lab-Sib-Do. Mélancolique, sombre. Très utilisée en pop/trap.</p>
+      </div>
+      <div class="ref-card"><h4>Gamme Mineure Harm.</h4>
+        <div class="formula">T S T T S T½ S</div>
+        <p>Mineure naturelle avec 7ème haussée. Tension dramatique. Utilisée dans le jazz et la musique orientale.</p>
+      </div>
+      <div class="ref-card"><h4>Pentatonique Majeure</h4>
+        <div class="formula">T T T½ T T½</div>
+        <p>5 notes. Do-Ré-Mi-Sol-La. Toujours consonant, parfait pour improviser des mélodies.</p>
+      </div>
+      <div class="ref-card"><h4>Pentatonique Mineure</h4>
+        <div class="formula">T½ T T T½ T</div>
+        <p>La-Do-Ré-Mi-Sol. La gamme du blues et du rock. Incontournable.</p>
+      </div>
+      <div class="ref-card"><h4>Gamme Blues</h4>
+        <div class="formula">T½ T S S T½ T</div>
+        <p>Pentatonique mineure + la "blue note" (triton). Donne cette couleur blues caractéristique.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ref-content" id="ref-accords">
+    <div class="ref-grid">
+      <div class="ref-card"><h4>Triade Majeure</h4>
+        <div class="formula">1 - 3 - 5</div>
+        <ul><li>Do Maj : Do - Mi - Sol</li><li>Tierce maj + Quinte juste</li><li>Son stable et lumineux</li></ul>
+      </div>
+      <div class="ref-card"><h4>Triade Mineure</h4>
+        <div class="formula">1 - b3 - 5</div>
+        <ul><li>La min : La - Do - Mi</li><li>Tierce min + Quinte juste</li><li>Son mélancolique</li></ul>
+      </div>
+      <div class="ref-card"><h4>Accord Diminué</h4>
+        <div class="formula">1 - b3 - b5</div>
+        <ul><li>Si dim : Si - Ré - Fa</li><li>Très tendu, instable</li><li>Appelle à la résolution</li></ul>
+      </div>
+      <div class="ref-card"><h4>Accord de 7ème</h4>
+        <div class="formula">1 - 3 - 5 - b7</div>
+        <ul><li>Sol7 : Sol - Si - Ré - Fa</li><li>Dominant, tension forte</li><li>Résout sur le I</li></ul>
+      </div>
+      <div class="ref-card"><h4>Accord Maj7</h4>
+        <div class="formula">1 - 3 - 5 - 7</div>
+        <ul><li>Do Maj7 : Do - Mi - Sol - Si</li><li>Doux, jazzy, dreamy</li><li>Très utilisé en R&B/Lo-fi</li></ul>
+      </div>
+      <div class="ref-card"><h4>Accord min7</h4>
+        <div class="formula">1 - b3 - 5 - b7</div>
+        <ul><li>La m7 : La - Do - Mi - Sol</li><li>Mélancolique mais riche</li><li>Omniprésent en jazz et soul</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="ref-content" id="ref-progressions">
+    <div class="ref-grid">
+      <div class="ref-card"><h4>I - V - vi - IV</h4>
+        <div class="formula">Do - Sol - Lam - Fa</div>
+        <p>La progression pop la plus utilisée au monde. Des centaines de hits. Toujours efficace.</p>
+      </div>
+      <div class="ref-card"><h4>vi - IV - I - V</h4>
+        <div class="formula">Lam - Fa - Do - Sol</div>
+        <p>Variante mineure de la précédente. Mélancolique. Parfaite pour les ballades et l'emo.</p>
+      </div>
+      <div class="ref-card"><h4>ii - V - I</h4>
+        <div class="formula">Rém7 - Sol7 - DoMaj7</div>
+        <p>La cadence jazz par excellence. Tension → résolution. Base de l'improvisation jazz.</p>
+      </div>
+      <div class="ref-card"><h4>I - IV - V - I</h4>
+        <div class="formula">Do - Fa - Sol - Do</div>
+        <p>Cadence parfaite classique. Musique populaire, country, rock'n'roll.</p>
+      </div>
+      <div class="ref-card"><h4>i - VII - VI - VII</h4>
+        <div class="formula">Lam - Sol - Fa - Sol</div>
+        <p>Progression modale courante. Son épique et cinématique. Très utilisée dans le film scoring.</p>
+      </div>
+      <div class="ref-card"><h4>I - vi - IV - V</h4>
+        <div class="formula">Do - Lam - Fa - Sol</div>
+        <p>La progression doo-wop des années 50. Intemporelle. Moderne dans les variantes trap.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ref-content" id="ref-modes">
+    <div class="ref-grid">
+      <div class="ref-card"><h4>Ionien (I)</h4>
+        <div class="formula">T T S T T T S</div>
+        <p>= Gamme majeure. Do-Ré-Mi-Fa-Sol-La-Si. Joyeux, stable. Point de départ.</p>
+      </div>
+      <div class="ref-card"><h4>Dorien (II)</h4>
+        <div class="formula">T S T T T S T</div>
+        <p>Ré-Mi-Fa-Sol-La-Si-Do. Mineur avec 6ème maj. Jazz, funk, Daft Punk.</p>
+      </div>
+      <div class="ref-card"><h4>Phrygien (III)</h4>
+        <div class="formula">S T T T S T T</div>
+        <p>Mi-Fa-Sol-La-Si-Do-Ré. Sombre, espagnol, flamenco. Metallica l'adore.</p>
+      </div>
+      <div class="ref-card"><h4>Lydien (IV)</h4>
+        <div class="formula">T T T S T T S</div>
+        <p>Fa-Sol-La-Si-Do-Ré-Mi. Majeur avec #4. Mystique, rêveur. Hans Zimmer.</p>
+      </div>
+      <div class="ref-card"><h4>Mixolydien (V)</h4>
+        <div class="formula">T T S T T S T</div>
+        <p>Sol-La-Si-Do-Ré-Mi-Fa. Majeur avec b7. Blues, rock, Grateful Dead.</p>
+      </div>
+      <div class="ref-card"><h4>Éolien (VI)</h4>
+        <div class="formula">T S T T S T T</div>
+        <p>= Gamme mineure nat. La-Si-Do-Ré-Mi-Fa-Sol. Le mode le plus utilisé en musique moderne.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CIRCLE OF FIFTHS -->
+<section class="circle-section">
+  <div class="section-label">// Outil Visuel</div>
+  <div class="section-title">CERCLE DES QUINTES</div>
+  <p style="color:var(--muted); font-size:0.95rem; max-width:560px; margin:0 auto; line-height:1.8;">
+    Clique sur une tonalité pour voir ses accords. Le cercle des quintes est ta boussole harmonique.
+  </p>
+  <div class="circle-container">
+    <svg class="circle-fifths" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" id="circleSvg">
+      <!-- Built by JS -->
+    </svg>
+    <div id="circleInfo" style="font-family:'Space Mono',monospace; font-size:0.7rem; color:var(--muted); margin-top:16px; letter-spacing:1px; min-height:60px;"></div>
+  </div>
+</section>
+
+<!-- FL STUDIO TIPS -->
+<section class="fl-tips" id="fl-studio">
+  <div class="section-label">// FL Studio</div>
+  <div class="section-title">RACCOURCIS & ASTUCES</div>
+  <p style="color:var(--muted); font-size:0.95rem; line-height:1.8; max-width:600px;">
+    Les shortcuts qui vont transformer ton workflow. Apprends-les par cœur.
+  </p>
+
+  <div class="tips-grid">
+    <div class="tip-card">
+      <span class="tip-icon">⚡</span>
+      <h4>Navigation Essentielle</h4>
+      <p>
+        <span class="shortcut">F5</span> Playlist<br>
+        <span class="shortcut">F6</span> Channel Rack<br>
+        <span class="shortcut">F7</span> Piano Roll<br>
+        <span class="shortcut">F9</span> Mixer<br>
+        <span class="shortcut">Space</span> Play/Stop<br>
+        <span class="shortcut">L</span> Loop mode
+      </p>
+    </div>
+    <div class="tip-card">
+      <span class="tip-icon">🎹</span>
+      <h4>Piano Roll Avancé</h4>
+      <p>
+        <span class="shortcut">Ctrl+A</span> Tout sélectionner<br>
+        <span class="shortcut">Shift+Q</span> Quantisation rapide<br>
+        <span class="shortcut">Alt+U</span> Arp / Strum<br>
+        <span class="shortcut">Ctrl+G</span> Groupe notes<br>
+        <span class="shortcut">B</span> Mode dessin<br>
+        <span class="shortcut">E</span> Mode sélection
+      </p>
+    </div>
+    <div class="tip-card">
+      <span class="tip-icon">🎛️</span>
+      <h4>Mixer & Effets</h4>
+      <p>
+        <span class="shortcut">Ctrl+L</span> Lier au mixer<br>
+        <span class="shortcut">Alt+Click</span> Reset valeur<br>
+        <span class="shortcut">Ctrl+Z</span> Undo illimité<br>
+        <span class="shortcut">Ctrl+S</span> Sauvegarder<br>
+        <span class="shortcut">R</span> Enregistrement<br>
+        <span class="shortcut">T</span> Cut tool
+      </p>
+    </div>
+    <div class="tip-card">
+      <span class="tip-icon">🔊</span>
+      <h4>Sidechain Trap</h4>
+      <p>Envoie ta kick sur un bus vide, puis route ce bus en entrée de Fruity Peak Controller. Lie le controller au volume du pad/synth que tu veux ducker. Résultat : le son "respire" avec la kick.</p>
+    </div>
+    <div class="tip-card">
+      <span class="tip-icon">🎵</span>
+      <h4>Ghost Notes</h4>
+      <p>Dans le Piano Roll, active les <strong>Ghost Notes</strong> (petit fantôme en haut) pour voir les notes des autres instruments. Indispensable pour aligner ta mélodie avec tes accords.</p>
+    </div>
+    <div class="tip-card">
+      <span class="tip-icon">🎚️</span>
+      <h4>Automation</h4>
+      <p>Clic droit sur n'importe quel knob → <span class="shortcut">Create Automation Clip</span>. Tu peux automatiser absolument tout : volume, filtre, reverb, tempo... C'est là que la magie opère.</p>
+    </div>
+    <div class="tip-card">
+      <span class="tip-icon">🎸</span>
+      <h4>Bounce & Freeze</h4>
+      <p>Clic droit sur un canal → <span class="shortcut">Render to wav</span> pour "geler" tes instruments gourmands en CPU. Gain de performances massif sur les gros projets.</p>
+    </div>
+    <div class="tip-card">
+      <span class="tip-icon">🌊</span>
+      <h4>Layering de Sons</h4>
+      <p>Empile 2-3 kicks différentes : une pour le sub (60-80Hz), une pour le punch (200Hz), une pour le click (2-4kHz). EQ chaque couche pour qu'elle occupe sa plage de fréquence.</p>
+    </div>
+    <div class="tip-card">
+      <span class="tip-icon">✨</span>
+      <h4>Serum Tips</h4>
+      <p>Télécharge des presets gratuits sur Cymatics ou Splice. Analyse leur structure : quels oscillateurs, quelle enveloppe, quel LFO. Déconstruire les presets est la meilleure école du sound design.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRESSION BUILDER -->
+<section class="prog-section">
+  <div style="max-width:900px; margin:0 auto;">
+    <div class="section-label">// Outil</div>
+    <div class="section-title">GÉNÉRATEUR DE PROGRESSIONS</div>
+    <p style="color:var(--muted); font-size:0.95rem; line-height:1.8; max-width:600px;">
+      Sélectionne une tonalité et un style pour générer des progressions d'accords typiques avec les noms des accords et leurs notes.
+    </p>
+  </div>
+
+  <div class="prog-wrapper">
+    <div class="prog-controls">
+      <select class="prog-select" id="keySelect" onchange="buildProgression()">
+        <option value="C">Do (C)</option>
+        <option value="G">Sol (G)</option>
+        <option value="D">Ré (D)</option>
+        <option value="A">La (A)</option>
+        <option value="E">Mi (E)</option>
+        <option value="F">Fa (F)</option>
+        <option value="Bb">Sib (Bb)</option>
+        <option value="Am">La mineur (Am)</option>
+        <option value="Em">Mi mineur (Em)</option>
+        <option value="Dm">Ré mineur (Dm)</option>
+      </select>
+      <select class="prog-select" id="styleSelect" onchange="buildProgression()">
+        <option value="pop">Pop (I-V-vi-IV)</option>
+        <option value="jazz">Jazz (ii-V-I-VI)</option>
+        <option value="blues">Blues (I-IV-V-I)</option>
+        <option value="sad">Sad (vi-IV-I-V)</option>
+        <option value="epic">Épique (i-VII-VI-VII)</option>
+      </select>
+    </div>
+
+    <div class="progression-display" id="progressionDisplay"></div>
+
+    <div id="progExplanation" style="font-size:0.85rem; color:var(--muted); line-height:1.8; padding:20px; background:var(--bg3); border-left:3px solid var(--accent2);"></div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="quiz-section" id="quiz">
+  <div class="section-label">// Tester Ses Connaissances</div>
+  <div class="section-title">QUIZ THÉORIE</div>
+  <p style="color:var(--muted); font-size:0.95rem; line-height:1.8; margin-bottom:40px;">
+    Teste tes connaissances sur la théorie musicale. Questions aléatoires, score en temps réel.
+  </p>
+
+  <div class="quiz-card">
+    <div class="quiz-question" id="quizQuestion">Prêt à tester tes connaissances ?</div>
+    <div class="quiz-options" id="quizOptions"></div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+    <div class="quiz-score" id="quizScore">Score : 0 / 0</div>
+    <button class="btn-primary" onclick="startQuiz()" style="margin-top:24px;" id="quizStartBtn">Commencer le Quiz</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">BEAT<span>CRAFT</span> <span style="font-family:'Space Mono'; font-size:0.6rem; color:var(--muted); letter-spacing:2px; vertical-align:middle; margin-left:8px;">ACADEMY</span></div>
+  <p>Formation complète Théorie & FL Studio</p>
+  <p style="color:var(--accent); font-family:'Space Mono'; font-size:0.6rem; letter-spacing:2px;">CRÉÉ POUR APPRENDRE</p>
+</footer>
+
+<script>
+// ============================================================
+// PIANO INTERACTIF
+// ============================================================
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+
+function getAudioCtx() {
+  if (!audioCtx) audioCtx = new AudioCtx();
+  return audioCtx;
+}
+
+const noteFreqs = {
+  'C3':130.81,'D3':146.83,'E3':164.81,'F3':174.61,'G3':196.00,'A3':220.00,'B3':246.94,
+  'C#3':138.59,'D#3':155.56,'F#3':185.00,'G#3':207.65,'A#3':233.08,
+  'C4':261.63,'D4':293.66,'E4':329.63,'F4':349.23,'G4':392.00,'A4':440.00,'B4':493.88,
+  'C#4':277.18,'D#4':311.13,'F#4':369.99,'G#4':415.30,'A#4':466.16,
+  'C5':523.25,'D5':587.33,'E5':659.25,'F5':698.46,'G5':783.99,'A5':880.00,'B5':987.77,
+};
+
+const noteFR = {'C':'Do','D':'Ré','E':'Mi','F':'Fa','G':'Sol','A':'La','B':'Si','C#':'Do#','D#':'Ré#','F#':'Fa#','G#':'Sol#','A#':'La#'};
+
+function playNote(freq, duration=0.8) {
+  const ctx = getAudioCtx();
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.type = 'triangle';
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(0.3, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+  osc.start();
+  osc.stop(ctx.currentTime + duration);
+}
+
+const whiteNotes = ['C4','D4','E4','F4','G4','A4','B4','C5','D5','E5','F5','G5'];
+const blackNoteMap = {0:'C#4',1:'D#4',3:'F#4',4:'G#4',5:'A#4',7:'C#5',8:'D#5',10:'F#5',11:'G#5'};
+
+function buildPiano() {
+  const wrapper = document.getElementById('pianoKeys');
+  wrapper.style.position = 'relative';
+  wrapper.style.display = 'flex';
+
+  whiteNotes.forEach((note, i) => {
+    const key = document.createElement('div');
+    key.className = 'white-key';
+    key.dataset.note = note;
+    const label = document.createElement('span');
+    label.className = 'key-label';
+    const base = note.replace(/\d/,'');
+    label.textContent = noteFR[base] || base;
+    key.appendChild(label);
+    key.addEventListener('click', () => {
+      playNote(noteFreqs[note]);
+      flashKey(key);
+      updateNoteDisplay([note]);
+    });
+    wrapper.appendChild(key);
+  });
+
+  Object.entries(blackNoteMap).forEach(([idx, note]) => {
+    const i = parseInt(idx);
+    const key = document.createElement('div');
+    key.className = 'black-key';
+    key.dataset.note = note;
+    const offset = i * 48 + 34;
+    key.style.left = offset + 'px';
+    key.addEventListener('click', (e) => {
+      e.stopPropagation();
+      playNote(noteFreqs[note]);
+      flashKey(key);
+      updateNoteDisplay([note]);
+    });
+    wrapper.appendChild(key);
+  });
+}
+
+function flashKey(key) {
+  key.classList.add('active');
+  setTimeout(() => key.classList.remove('active'), 400);
+}
+
+function highlightKeys(notes) {
+  document.querySelectorAll('.white-key, .black-key').forEach(k => k.classList.remove('active'));
+  notes.forEach(n => {
+    const key = document.querySelector(`[data-note="${n}"]`);
+    if (key) key.classList.add('active');
+  });
+  setTimeout(() => {
+    document.querySelectorAll('.white-key, .black-key').forEach(k => k.classList.remove('active'));
+  }, 2000);
+}
+
+function updateNoteDisplay(notes) {
+  const names = notes.map(n => { const b = n.replace(/\d/,''); return noteFR[b]||b; }).join(' — ');
+  document.getElementById('noteDisplay').textContent = names;
+}
+
+const chordDefs = {
+  'C_maj': {name:'Do Majeur',notes:['C4','E4','G4']},
+  'D_min': {name:'Ré Mineur',notes:['D4','F4','A4']},
+  'E_min': {name:'Mi Mineur',notes:['E4','G4','B4']},
+  'F_maj': {name:'Fa Majeur',notes:['F4','A4','C5']},
+  'G_maj': {name:'Sol Majeur',notes:['G4','B4','D5']},
+  'A_min': {name:'La Mineur',notes:['A4','C5','E5']},
+  'Bm7b5': {name:'Si demi-diminué',notes:['B4','D5','F5']},
+  'C_maj7': {name:'Do Majeur 7',notes:['C4','E4','G4','B4']},
+  'Am7': {name:'La Mineur 7',notes:['A4','C5','E5','G5']},
+  'G7': {name:'Sol Dominant 7',notes:['G4','B4','D5','F5']},
+};
+
+function playChord(id) {
+  const c = chordDefs[id];
+  if (!c) return;
+  document.querySelectorAll('.chord-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('chordDisplay').textContent = c.name;
+  updateNoteDisplay(c.notes);
+  highlightKeys(c.notes);
+  c.notes.forEach((n, i) => {
+    setTimeout(() => playNote(noteFreqs[n], 1.2), i*80);
+  });
+}
+
+buildPiano();
+
+// ============================================================
+// TABS
+// ============================================================
+function showRef(id) {
+  document.querySelectorAll('.ref-content').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.ref-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('ref-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ============================================================
+// CIRCLE OF FIFTHS
+// ============================================================
+const keys5 = ['C','G','D','A','E','B','F#','Db','Ab','Eb','Bb','F'];
+const keysFR5 = ['Do','Sol','Ré','La','Mi','Si','Fa#','Réb','Lab','Mib','Sib','Fa'];
+const chords5 = {
+  'C': {maj:'Do Fa Sol',min:'Lam Rém Mim'},
+  'G': {maj:'Sol Do Ré',min:'Mim Lam Sim'},
+  'D': {maj:'Ré Sol La',min:'Sim Mim F#m'},
+  'A': {maj:'La Ré Mi',min:'F#m Sim C#m'},
+  'E': {maj:'Mi La Si',min:'C#m F#m G#m'},
+  'B': {maj:'Si Mi F#',min:'G#m C#m D#m'},
+  'F#': {maj:'F# Si Do#',min:'D#m G#m A#m'},
+  'Db': {maj:'Réb Solb Lab',min:'Sib Mib Fam'},
+  'Ab': {maj:'Lab Réb Mib',min:'Fam Sib Dom'},
+  'Eb': {maj:'Mib Lab Sib',min:'Dom Fam Sol'},
+  'Bb': {maj:'Sib Mib Fa',min:'Sol Dom Rém'},
+  'F': {maj:'Fa Sib Do',min:'Rém Sol Lam'},
+};
+
+function buildCircle() {
+  const svg = document.getElementById('circleSvg');
+  const cx=250, cy=250, r1=170, r2=120, r3=80;
+  let html = `<circle cx="${cx}" cy="${cy}" r="${r1+30}" fill="rgba(124,58,237,0.05)" stroke="rgba(124,58,237,0.1)" stroke-width="1"/>`;
+
+  keys5.forEach((key, i) => {
+    const angle = (i * 30 - 90) * Math.PI / 180;
+    const tx = cx + r1 * Math.cos(angle);
+    const ty = cy + r1 * Math.sin(angle);
+
+    // Slice
+    const a1 = ((i-0.5)*30-90)*Math.PI/180;
+    const a2 = ((i+0.5)*30-90)*Math.PI/180;
+    const x1=cx+(r2-5)*Math.cos(a1), y1=cy+(r2-5)*Math.sin(a1);
+    const x2=cx+(r1+25)*Math.cos(a1), y2=cy+(r1+25)*Math.sin(a1);
+    const x3=cx+(r1+25)*Math.cos(a2), y3=cy+(r1+25)*Math.sin(a2);
+    const x4=cx+(r2-5)*Math.cos(a2), y4=cy+(r2-5)*Math.sin(a2);
+
+    html += `<path d="M${x1},${y1} L${x2},${y2} A${r1+25},${r1+25} 0 0,1 ${x3},${y3} L${x4},${y4} A${r2-5},${r2-5} 0 0,0 ${x1},${y1}" 
+      fill="rgba(124,58,237,0.08)" stroke="rgba(124,58,237,0.15)" stroke-width="1" 
+      class="slice" data-key="${key}" style="cursor:pointer;transition:fill 0.2s"
+      onmouseover="this.style.fill='rgba(124,58,237,0.25)'" 
+      onmouseout="this.style.fill='rgba(124,58,237,0.08)'"
+      onclick="circleClick('${key}')"/>`;
+
+    html += `<text x="${tx}" y="${ty}" text-anchor="middle" dominant-baseline="middle" 
+      font-family="Bebas Neue" font-size="18" fill="#e8e8f0" style="pointer-events:none">
+      ${keysFR5[i]}</text>`;
+  });
+
+  // Inner labels (relative minor)
+  const minors = ['Lam','Mim','Sim','F#m','C#m','G#m','D#m','Sib m','Fam','Dom','Solm','Rém'];
+  minors.forEach((m, i) => {
+    const angle = (i*30-90)*Math.PI/180;
+    const tx = cx + r3 * Math.cos(angle);
+    const ty = cy + r3 * Math.sin(angle);
+    html += `<text x="${tx}" y="${ty}" text-anchor="middle" dominant-baseline="middle"
+      font-family="Space Mono, monospace" font-size="9" fill="#6b6b85">${m}</text>`;
+  });
+
+  html += `<circle cx="${cx}" cy="${cy}" r="40" fill="rgba(255,107,43,0.1)" stroke="rgba(255,107,43,0.3)" stroke-width="1"/>
+    <text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="middle" font-family="Bebas Neue" font-size="14" fill="#ff6b2b">CERCLE</text>`;
+
+  svg.innerHTML = html;
+}
+
+function circleClick(key) {
+  const c = chords5[key];
+  if (!c) return;
+  document.getElementById('circleInfo').innerHTML =
+    `<span style="color:var(--accent)">Tonalité de ${keysFR5[keys5.indexOf(key)]}</span><br>
+     Accords majeurs : <span style="color:#e8e8f0">${c.maj}</span> &nbsp;|&nbsp;
+     Accords mineurs : <span style="color:var(--accent3)">${c.min}</span>`;
+}
+
+buildCircle();
+
+// ============================================================
+// PROGRESSION BUILDER
+// ============================================================
+const progressions = {
+  pop: { degrees:[0,4,5,3], labels:['I','V','vi','IV'], desc:'La progression pop par excellence. Stable et émotionnelle à la fois. Elle apparaît dans des milliers de hits.' },
+  jazz: { degrees:[1,4,0,5], labels:['ii','V','I','VI'], desc:'ii-V-I est la cellule de base du jazz. Le VI crée un rebond pour repartir. Parfaite pour l\'improvisation.' },
+  blues: { degrees:[0,3,4,0], labels:['I','IV','V','I'], desc:'La progression blues fondamentale. Simple, efficace, universelle. Tout guitariste l\'apprend en premier.' },
+  sad: { degrees:[5,3,0,4], labels:['vi','IV','I','V'], desc:'La progression triste. Elle commence sur le mineur relatif, créant une atmosphère mélancolique immédiate.' },
+  epic: { degrees:[0,6,5,6], labels:['i','VII','VI','VII'], desc:'Progression modale mineure. Son cinématique et épique. Utilisée dans les BO de films et les hymnes.' },
+};
+
+const scaleChords = {
+  'C': [{n:'Do',s:'Do-Mi-Sol'},{n:'Rém',s:'Ré-Fa-La'},{n:'Mim',s:'Mi-Sol-Si'},{n:'Fa',s:'Fa-La-Do'},{n:'Sol',s:'Sol-Si-Ré'},{n:'Lam',s:'La-Do-Mi'},{n:'Si°',s:'Si-Ré-Fa'}],
+  'G': [{n:'Sol',s:'Sol-Si-Ré'},{n:'Lam',s:'La-Do-Mi'},{n:'Sim',s:'Si-Ré-F#'},{n:'Do',s:'Do-Mi-Sol'},{n:'Ré',s:'Ré-F#-La'},{n:'Mim',s:'Mi-Sol-Si'},{n:'F#°',s:'F#-La-Do'}],
+  'D': [{n:'Ré',s:'Ré-F#-La'},{n:'Mim',s:'Mi-Sol-Si'},{n:'F#m',s:'F#-La-Do#'},{n:'Sol',s:'Sol-Si-Ré'},{n:'La',s:'La-Do#-Mi'},{n:'Sim',s:'Si-Ré-F#'},{n:'Do#°',s:'Do#-Mi-Sol'}],
+  'F': [{n:'Fa',s:'Fa-La-Do'},{n:'Solm',s:'Sol-Sib-Ré'},{n:'Lam',s:'La-Do-Mi'},{n:'Sib',s:'Sib-Ré-Fa'},{n:'Do',s:'Do-Mi-Sol'},{n:'Rém',s:'Ré-Fa-La'},{n:'Mi°',s:'Mi-Sol-Sib'}],
+  'Am': [{n:'Lam',s:'La-Do-Mi'},{n:'Si°',s:'Si-Ré-Fa'},{n:'Do',s:'Do-Mi-Sol'},{n:'Rém',s:'Ré-Fa-La'},{n:'Mim',s:'Mi-Sol-Si'},{n:'Fa',s:'Fa-La-Do'},{n:'Sol',s:'Sol-Si-Ré'}],
+  'Em': [{n:'Mim',s:'Mi-Sol-Si'},{n:'F#°',s:'F#-La-Do'},{n:'Sol',s:'Sol-Si-Ré'},{n:'Lam',s:'La-Do-Mi'},{n:'Sim',s:'Si-Ré-F#'},{n:'Do',s:'Do-Mi-Sol'},{n:'Ré',s:'Ré-F#-La'}],
+  'Dm': [{n:'Rém',s:'Ré-Fa-La'},{n:'Mi°',s:'Mi-Sol-Sib'},{n:'Fa',s:'Fa-La-Do'},{n:'Solm',s:'Sol-Sib-Ré'},{n:'Lam',s:'La-Do-Mi'},{n:'Sib',s:'Sib-Ré-Fa'},{n:'Do',s:'Do-Mi-Sol'}],
+};
+
+function buildProgression() {
+  const key = document.getElementById('keySelect').value;
+  const style = document.getElementById('styleSelect').value;
+  const prog = progressions[style];
+  const chords = scaleChords[key] || scaleChords['C'];
+  const container = document.getElementById('progressionDisplay');
+  container.innerHTML = '';
+
+  prog.degrees.forEach((deg, i) => {
+    const chord = chords[deg] || chords[0];
+    const block = document.createElement('div');
+    block.className = 'chord-block';
+    block.innerHTML = `
+      <div class="chord-roman">${prog.labels[i]}</div>
+      <div class="chord-name">${chord.n}</div>
+      <div class="chord-notes">${chord.s}</div>
+    `;
+    container.appendChild(block);
+  });
+
+  document.getElementById('progExplanation').textContent = prog.desc;
+}
+
+buildProgression();
+
+// ============================================================
+// QUIZ
+// ============================================================
+const quizBank = [
+  {q:'Combien de demi-tons contient une tierce majeure ?', opts:['2','3','4','5'], ans:2},
+  {q:'Quelle est la formule de la gamme majeure en tons ?', opts:['T S T T T S T','T T S T T T S','T S T T S T T','T T T S T T S'], ans:1},
+  {q:'Quelle note est la quinte de Do ?', opts:['Fa','La','Sol','Ré'], ans:2},
+  {q:'Comment se construit un accord majeur ?', opts:['1-b3-5','1-3-b5','1-3-5','1-b3-b5'], ans:2},
+  {q:'La progression ii-V-I est typique de quel style ?', opts:['Blues','Classique','Jazz','Pop'], ans:2},
+  {q:'Quel mode correspond à la gamme mineure naturelle ?', opts:['Dorien','Phrygien','Éolien','Mixolydien'], ans:2},
+  {q:'Combien de notes contient une pentatonique ?', opts:['5','6','7','8'], ans:0},
+  {q:'Une cadence parfaite s\'enchaîne sur quels degrés ?', opts:['I-IV','IV-I','V-I','ii-V'], ans:2},
+  {q:'Quel intervalle est le triton ?', opts:['Quarte juste','Quinte juste','Quarte augmentée','Tierce majeure'], ans:2},
+  {q:'Comment appelle-t-on le III degré d\'une gamme majeure ?', opts:['Dominante','Sus-tonique','Médiante','Sensible'], ans:2},
+  {q:'Quelle est la différence entre mode Dorien et mineur nat. ?', opts:['5ème haussée','6ème haussée','7ème haussée','3ème haussée'], ans:1},
+  {q:'Dans FL Studio, quel raccourci ouvre le Piano Roll ?', opts:['F5','F6','F7','F9'], ans:2},
+  {q:'Un accord sus2 remplace quelle note ?', opts:['La fondamentale','La quinte','La tierce par la seconde','La 7ème'], ans:2},
+  {q:'Qu\'est-ce que le sidechain en production ?', opts:['Un effet d\'écho','La compression d\'un son déclenché par un autre','Un type d\'oscillateur','Un filtre passe-haut'], ans:1},
+];
+
+let quizIndex = 0, score = 0, total = 0, quizActive = false;
+
+function startQuiz() {
+  quizIndex = Math.floor(Math.random() * quizBank.length);
+  score = 0; total = 0; quizActive = true;
+  document.getElementById('quizStartBtn').textContent = 'Question suivante →';
+  document.getElementById('quizStartBtn').onclick = nextQuestion;
+  nextQuestion();
+}
+
+function nextQuestion() {
+  if (!quizActive) return;
+  quizIndex = (quizIndex + Math.floor(Math.random()*3)+1) % quizBank.length;
+  const q = quizBank[quizIndex];
+  document.getElementById('quizQuestion').textContent = q.q;
+  document.getElementById('quizFeedback').textContent = '';
+  const opts = document.getElementById('quizOptions');
+  opts.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opt';
+    btn.textContent = opt;
+    btn.onclick = () => answerQuiz(i, q.ans, btn);
+    opts.appendChild(btn);
+  });
+}
+
+function answerQuiz(chosen, correct, btn) {
+  total++;
+  const opts = document.querySelectorAll('.quiz-opt');
+  opts.forEach(b => b.style.pointerEvents = 'none');
+  if (chosen === correct) {
+    score++;
+    btn.classList.add('correct');
+    document.getElementById('quizFeedback').textContent = '✓ Correct ! Bien joué.';
+    document.getElementById('quizFeedback').style.color = 'var(--accent3)';
+  } else {
+    btn.classList.add('wrong');
+    opts[correct].classList.add('correct');
+    document.getElementById('quizFeedback').textContent = `✗ Incorrect. La bonne réponse était : ${quizBank[quizIndex].opts[correct]}`;
+    document.getElementById('quizFeedback').style.color = 'var(--accent)';
+  }
+  document.getElementById('quizScore').textContent = `Score : ${score} / ${total}`;
+}
+</script>
+</body>
+</html>
